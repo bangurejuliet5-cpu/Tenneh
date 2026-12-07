@@ -1,0 +1,16 @@
+Community Waste Management and Collection System
+
+Project
+
+A logical design for registering and organising community waste collection requests in Sierra Leone.
+
+Purpose
+
+The system captures a requester’s area, location, waste category and estimated quantity; validates the information; assigns a request reference and priority; and supports request lookup and schedule summaries.
+
+Contents
+
+* Assignment report
+* Pseudocode
+* Flowchart
+* Sample scenarios and test plan
