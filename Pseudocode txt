@@ -1,0 +1,101 @@
+7. PSEUDOCODE
+CONSTANT LARGE_LOAD_THRESHOLD = [set by local authority]
+
+BEGIN
+   nextRequestNumber ← 1
+   requestList ← empty list
+
+   REPEAT
+       DISPLAY "1. Register request"
+       DISPLAY "2. Check request"
+       DISPLAY "3. View collection schedule"
+       DISPLAY "4. Exit"
+       INPUT menuChoice
+
+       IF menuChoice = 1 THEN
+           CALL RegisterRequest(requestList, nextRequestNumber)
+           nextRequestNumber ← nextRequestNumber + 1
+
+       ELSE IF menuChoice = 2 THEN
+           CALL CheckRequest(requestList)
+
+       ELSE IF menuChoice = 3 THEN
+           CALL DisplaySchedule(requestList)
+
+       ELSE IF menuChoice = 4 THEN
+           DISPLAY "Thank you. System closed."
+
+       ELSE
+           DISPLAY "Invalid choice. Please select 1 to 4."
+       END IF
+
+   UNTIL menuChoice = 4
+END
+
+
+FUNCTION RegisterRequest(requestList, requestNumber)
+   INPUT reporterName
+   INPUT contactDetails
+   INPUT community
+   INPUT locationDescription
+   INPUT wasteCategory
+   INPUT estimatedQuantity
+   INPUT isOverflowing
+
+   WHILE reporterName is empty OR community is empty
+      OR locationDescription is empty OR wasteCategory is empty
+      OR estimatedQuantity <= 0 DO
+       DISPLAY "Required information is missing or invalid."
+       INPUT corrected details
+   END WHILE
+
+   IF isOverflowing = TRUE OR estimatedQuantity >= LARGE_LOAD_THRESHOLD THEN
+       priority ← "HIGH"
+   ELSE
+       priority ← "NORMAL"
+   END IF
+
+   requestID ← "WST-" + requestNumber
+   status ← "PENDING"
+
+   CREATE request record using all validated details,
+          requestID, priority and status
+   ADD request record TO requestList
+
+   DISPLAY "Request successfully registered."
+   DISPLAY "Reference number: ", requestID
+   DISPLAY "Priority: ", priority
+   DISPLAY "Status: ", status
+END FUNCTION
+
+
+FUNCTION CheckRequest(requestList)
+   INPUT searchID
+   found ← FALSE
+
+   FOR EACH request IN requestList DO
+       IF request.requestID = searchID THEN
+           DISPLAY request details and current status
+           found ← TRUE
+       END IF
+   END FOR
+
+   IF found = FALSE THEN
+       DISPLAY "No request was found for that reference number."
+   END IF
+END FUNCTION
+
+
+FUNCTION DisplaySchedule(requestList)
+   DISPLAY "COMMUNITY COLLECTION REQUESTS"
+   IF requestList is empty THEN
+       DISPLAY "There are currently no registered requests."
+   ELSE
+       FOR EACH request IN requestList DO
+           DISPLAY request.requestID, request.community,
+                   request.wasteCategory, request.priority,
+                   request.status
+       END FOR
+   END IF
+END FUNCTION
+
