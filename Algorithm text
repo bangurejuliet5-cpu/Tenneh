@@ -1,0 +1,41 @@
+6. ALGORITHM DESIGN
+6.1 Step-by-step algorithm: register a request
+1. Start the system and display the main menu.
+2. Ask the user to choose Register Request, Check Request, View Schedule or Exit.
+3. If the choice is invalid, display an error and return to the menu.
+4. If the user selects Register Request, collect the reporter's name/contact, community, location description, waste category and estimated quantity.
+5. Check whether all required fields are present and whether the quantity is a positive number.
+6. If any required information is missing or invalid, explain the error and ask the user to correct it.
+7. Generate the next unique request reference number.
+8. Determine the priority: High for a reported overflowing communal point or a large quantity; Normal for an ordinary household or business request; Low for a small, non-urgent request. The threshold for a large quantity must be configured by the local authority.
+9. Set the initial status to Pending.
+10. Save the request record and display its reference number, priority and status.
+11. Return to the main menu and continue until the user selects Exit.
+12. End the system.
+6.2 Priority rules
+Priority
+
+Rule used by the model
+
+Suggested handling
+
+High
+
+Overflowing communal bin/collection point OR quantity meets the locally configured large-load threshold.
+
+Flag for supervisor review and earliest feasible collection.
+
+Normal
+
+Routine household or business collection request with complete details.
+
+Place in the normal collection queue.
+
+Low
+
+Small, non-urgent request that does not meet the High or Normal escalation rules.
+
+Include in the next suitable planned collection.
+
+Important: the system's priority label is a planning aid, not a guarantee of collection time. A supervisor must consider safety, vehicle capacity, distance, staffing and local policy before assigning a collection.
+
